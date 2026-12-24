@@ -15,7 +15,10 @@ no network requests, no external assets, everything is drawn in code.
 | Enter / click | Begin the journey |
 | WASD / arrow keys | Move (on foot or steering a buggy) |
 | Shift | Sprint (uses stamina) |
-| E | Talk to valley folk / complete a task at its landmark |
+| E | Talk to valley folk (dialogue with choices) / complete a task at its landmark |
+| 1 / 2 | Choose a dialogue reply |
+| Space (driving) | Handbrake drift |
+| N | Toggle synthesized sound |
 | F | Enter or leave a brass buggy |
 | M | Open the Sunshard Atlas map (full valley, landmarks, golden route) |
 | Mouse click on minimap | Set your own route marker (Esc clears it) |
@@ -30,12 +33,22 @@ no network requests, no external assets, everything is drawn in code.
   on the minimap and on the full Atlas map, with distance and an edge arrow.
 - **Crossable two ways** — walk everywhere, or hop into one of five named
   buggies parked by the roads and drive the valley end to end.
-- **Alive** — wandering named NPCs with hints, deer, foxes and sheep, birds,
-  market stalls, chimney smoke, a fountain, lantern boats, a rotating
-  windmill and a lighthouse beam.
+- **Alive** — twelve named valley folk with personalities, two-line
+  conversations and choices that reward you (coins, rest, stamina, or a
+  route marked to a humming Sunshard); deer, foxes, sheep, rabbits, village
+  cats, lake ducks, butterflies and birds; market bunting and a tiered
+  fountain, chimney smoke, lantern boats with reflections, a rotating
+  windmill, a clock-and-bell tower, and a lighthouse beam.
+- **Exploration pays** — discovering each landmark earns coins, Sunshard
+  milestones (5/10/15/20/26) pay bonuses, and finishing the eighth task
+  rings the Dawn Bell into a victory celebration with your journey stats.
+- **Sound, synthesized** — pickup chimes, quest fanfares, the Dawn Bell,
+  birdsong and a buggy engine hum, all generated with WebAudio (no audio
+  files); press N to mute.
 - **Day and weather** — a full day cycle (dawn, golden hour, dusk, starry
-  night with lit windows and lamps) plus clear skies, petal breeze, valley
-  breeze and soft rain.
+  night with lit windows, lamps, fireflies and a moon) plus clear skies,
+  petal breeze, valley breeze and soft rain; water sparkles, shadows swing
+  with the sun, and the harbor glows amber at golden hour.
 - **Tasks and collectibles** — an eight-task story chain with coin rewards,
   health and stamina, and 26 glowing Sunshards scattered across the valley.
 - Deterministic seeded world: every explorer gets the same Embervale.
