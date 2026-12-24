@@ -53,11 +53,19 @@ no network requests, no external assets, everything is drawn in code.
   health and stamina, and 26 glowing Sunshards scattered across the valley.
 - Deterministic seeded world: every explorer gets the same Embervale.
 
+**Sky life (v2)** — four striped hot-air balloons drift over the valley, a
+lantern-hung sky-whale swims the clouds, floating isles spill waterfalls,
+and 12 golden Sky Rings reward explorers who cross the world (+25 coins
+and healing each). Cinematic zoom, god rays and foreground foliage frame
+every scene.
+
 ## Screenshots
 
-`screenshots/` holds four renders of the actual game (`?shot=1` … `?shot=4`
-select deterministic scenes in the game itself): the Verdant Market, driving
-the Ember Bridge, the Atlas map, and golden hour at the Harbor of Lanterns.
+`screenshots/` holds four renders of the actual game (`?shot=5`, `?shot=2`,
+`?shot=3`, `?shot=4` select deterministic scenes in the game itself): the
+title over the Verdant Market with a drifting balloon, driving the Ember
+Bridge at golden hour, the Sunshard Atlas map, and dusk at the Harbor of
+Lanterns.
 
 ## Build / hand in
 
