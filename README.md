@@ -1,0 +1,62 @@
+# Embervale — The Sunshard Atlas
+
+An original open-world exploration game in a single self-contained HTML file.
+Cross a living, hand-seeded valley on foot or by brass buggy, follow the
+golden route between ten named landmarks, gather 26 Sunshards, help the
+valley folk through eight tasks, and ring the Dawn Bell above Sunspire Tower.
+
+## Play
+
+Open `game/index.html` in a desktop browser. It plays fully offline —
+no network requests, no external assets, everything is drawn in code.
+
+| Input | Action |
+| --- | --- |
+| Enter / click | Begin the journey |
+| WASD / arrow keys | Move (on foot or steering a buggy) |
+| Shift | Sprint (uses stamina) |
+| E | Talk to valley folk / complete a task at its landmark |
+| F | Enter or leave a brass buggy |
+| M | Open the Sunshard Atlas map (full valley, landmarks, golden route) |
+| Mouse click on minimap | Set your own route marker (Esc clears it) |
+
+## The world
+
+- **10 named landmarks** — Verdant Market, Sunspire Tower, Clockwork
+  Observatory, Harbor of Lanterns, Crystal Falls, Ember Bridge, Windmill
+  Hill, the Old Library, Foxglove Grove and Lantern Point.
+- **A route that matters** — the golden route is pathfound over the real road
+  network (it crosses the river only at bridges) and is drawn on the ground,
+  on the minimap and on the full Atlas map, with distance and an edge arrow.
+- **Crossable two ways** — walk everywhere, or hop into one of five named
+  buggies parked by the roads and drive the valley end to end.
+- **Alive** — wandering named NPCs with hints, deer, foxes and sheep, birds,
+  market stalls, chimney smoke, a fountain, lantern boats, a rotating
+  windmill and a lighthouse beam.
+- **Day and weather** — a full day cycle (dawn, golden hour, dusk, starry
+  night with lit windows and lamps) plus clear skies, petal breeze, valley
+  breeze and soft rain.
+- **Tasks and collectibles** — an eight-task story chain with coin rewards,
+  health and stamina, and 26 glowing Sunshards scattered across the valley.
+- Deterministic seeded world: every explorer gets the same Embervale.
+
+## Screenshots
+
+`screenshots/` holds four renders of the actual game (`?shot=1` … `?shot=4`
+select deterministic scenes in the game itself): the Verdant Market, driving
+the Ember Bridge, the Atlas map, and golden hour at the Harbor of Lanterns.
+
+## Build / hand in
+
+Requires Node 22 (standard library only, no install):
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+```
+
+This copies `game/` and `screenshots/` to the output directory and writes
+`dossier.json` using `buildDossier` from `vendor/makefun-game.ts`.
+
+## License
+
+MIT — see `LICENSE`. All art, names and code are original.
