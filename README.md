@@ -53,19 +53,24 @@ no network requests, no external assets, everything is drawn in code.
   health and stamina, and 26 glowing Sunshards scattered across the valley.
 - Deterministic seeded world: every explorer gets the same Embervale.
 
-**Sky life (v2)** — four striped hot-air balloons drift over the valley, a
+**Sky life** — four striped hot-air balloons drift over the valley, a
 lantern-hung sky-whale swims the clouds, floating isles spill waterfalls,
 and 12 golden Sky Rings reward explorers who cross the world (+25 coins
-and healing each). Cinematic zoom, god rays and foreground foliage frame
-every scene.
+and healing each).
+
+**Cinematic presentation (v4)** — a dawn title vista over Sunspire Tower
+with a slow camera pan, a dynamic camera that sits close on foot and pulls
+back at driving speed, a split-tone colour grade with god rays, long
+shadows and foreground foliage, a slim gradient-scrim HUD (no corner
+boxes), and a dark gold-line Atlas map whose golden route glows.
 
 ## Screenshots
 
 `screenshots/` holds four renders of the actual game (`?shot=5`, `?shot=2`,
 `?shot=3`, `?shot=4` select deterministic scenes in the game itself): the
-title over the Verdant Market with a drifting balloon, driving the Ember
-Bridge at golden hour, the Sunshard Atlas map, and dusk at the Harbor of
-Lanterns.
+title over Sunspire Tower at dawn with the hero in the foreground, driving
+the Ember Bridge at golden hour, the dark Sunshard Atlas map with its
+glowing golden route, and dusk at the Harbor of Lanterns.
 
 ## Build / hand in
 
