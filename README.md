@@ -1,4 +1,4 @@
-# Embervale — 18 landmarks · 16 quests · 60 Sunshards · 36 townsfolk · 30 slimes · 10 campfires · 8 buggies
+# Embervale — 18 landmarks · 16 quests · 60 Sunshards · 36 townsfolk · 30 slimes · 12 rainbow rings · 10 campfires · 8 buggies
 
 An original open-world exploration game in a single self-contained HTML file.
 Cross a living, hand-seeded valley in 8 regions on foot or by brass buggy, follow the golden route between 18 named landmarks, gather 60 Sunshards, help 36 valley folk through 16 quests, stomp 30 bouncy slimes, rest at 10 campfires, and ring the Dawn Bell above Sunspire Tower.
