@@ -1732,11 +1732,11 @@ function draw(){
  drawCreatures(ox,oy,elapsed);
  /* harbor fireworks at dusk and night */
  if((isDusk()||nightAmount()>0)&&vis(2480,1560,900))for(let i=0;i<5;i++){
-  const ph=(elapsed*.22+i*.37)%1,fx=2240+i*140,fy=1660-((i*53)%110);
+  const ph=(elapsed*.22+i*.37)%1,fx=2240+i*140,fy=1740-((i*53)%90);
   const cols=['#ff6b81','#ffd95e','#7ef0c1','#8fe3ff','#c9b8ff'];
-  if(ph<.85)for(let k=0;k<22;k++){const a=k/22*TAU,rad=26+ph*150;
+  if(ph<.85)for(let k=0;k<22;k++){const a=k/22*TAU,rad=30+ph*170;
    ctx.globalAlpha=(1-ph)*.95;ctx.fillStyle=cols[i];
-   ctx.beginPath();ctx.arc(fx+Math.cos(a)*rad,fy+Math.sin(a)*rad*.72+ph*ph*46,5.2,0,TAU);ctx.fill()}
+   ctx.beginPath();ctx.arc(fx+Math.cos(a)*rad,fy+Math.sin(a)*rad*.72+ph*ph*46,6.8,0,TAU);ctx.fill()}
   ctx.globalAlpha=1}
  /* lamps glow at dusk */
  for(const l of lamps){if(!vis(l.x,l.y,90))continue;
@@ -1847,7 +1847,7 @@ function setupShot(n){
   }
  else if(n===3){questIdx=4;P.x=2080;P.y=1180;P.shards=9;P.coins=147;dayT=.22;weather='clear';elapsed=8;showMap=true;
   ['market','library','falls','bridge'].forEach(id=>visited.add(id));discoveries=4}
- else if(n===4){questIdx=5;P.x=2368;P.y=1784;P.walk=4.1;P.face=1;P.shards=15;P.coins=238;dayT=.575;ZOOM=1.5;balloons[3].x=2850;balloons[3].y=1560;weather='petals';elapsed=38;
+ else if(n===4){questIdx=5;P.x=2368;P.y=1784;P.walk=4.1;P.face=1;P.shards=15;P.coins=238;dayT=.575;ZOOM=1.5;balloons[3].x=2850;balloons[3].y=1560;weather='petals';elapsed=36;
   ['market','library','falls','bridge','observ'].forEach(id=>visited.add(id));discoveries=5;
   placeNpc('Suki',2472,1776);placeNpc('Rurik',2588,1872);
   const cat=cats[1];cat.x=2422;cat.y=1792;
@@ -1864,7 +1864,7 @@ function setupShot(n){
   campfires[1].x=900;campfires[1].y=1420;
   vehicles[0].x=1130;vehicles[0].y=1245;vehicles[0].a=0}
  cam.x=P.x;cam.y=P.y;
- if(n===1){cam.x=900;cam.y=1120;ZOOM=1.45}if(n===5){cam.x=640;cam.y=255}if(n===2){cam.x=2130;cam.y=1152}if(n===4){cam.x=2464;cam.y=1838}
+ if(n===1){cam.x=900;cam.y=1120;ZOOM=1.45}if(n===5){cam.x=688;cam.y=255}if(n===2){cam.x=2130;cam.y=1152}if(n===4){cam.x=2464;cam.y=1796}
  if(n===10){cam.x=900;cam.y=1180}if(n===6){cam.x=1960;cam.y=500}if(n===7){cam.x=790;cam.y=330}if(n===8){cam.x=520;cam.y=1820}if(n===9){cam.x=3000;cam.y=360}
 }
 if(shot)setupShot(parseInt(shot,10)||1);
