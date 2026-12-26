@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Embervale — The Sunshard Atlas</title>
+<title>Embervale — 18 landmarks, 16 quests, 60 Sunshards, 36 townsfolk, 30 slimes, 10 campfires, 8 buggies</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#10231f;font-family:Georgia,'Trebuchet MS',serif}
 canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
@@ -9,9 +9,10 @@ canvas{display:block;width:100vw;height:100vh;cursor:crosshair}
 <script>
 'use strict';
 /* Embervale — The Sunshard Atlas. An original open-world exploration game.
-   A living valley crossed on foot or by brass buggy: 10 named landmarks,
-   8 story tasks on a pathfound golden route, 5 drivable buggies, 12 valley
-   folk with dialogue choices, 26 Sunshards, 12 Sky Rings, a full Atlas map
+   A living valley crossed on foot or by brass buggy: 18 named landmarks
+   in 8 regions, 16 story quests on a pathfound golden route, 8 drivable
+   buggies, 36 valley folk with dialogue choices, 60 Sunshards, 30 bouncy
+   slimes to stomp, 10 campfires that heal, 12 Sky Rings, a full Atlas map
    with your own route marker, day-night cycle, weather, synthesized sound,
    balloons, a sky-whale and floating isles. Cinematic camera and colour
    grade; everything drawn in code, plays fully offline. */
@@ -56,7 +57,16 @@ const landmarks=[
  {id:'library',name:'The Old Library',x:1450,y:640, icon:'▦', col:'#c9b8ff', desc:'Every map ever drawn'},
  {id:'grove',  name:'Foxglove Grove', x:480,y:1850, icon:'♣', col:'#a8e063', desc:'Foxes nap in the shade'},
  {id:'lighthouse',name:'Lantern Point',x:3150,y:2050,icon:'✦',col:'#ffe9a3',desc:'Guides night travellers'},
+ {id:'quarry', name:'Amber Quarry', x:1650,y:350, icon:'⬢', col:'#ffb347', desc:'Warm stone, warmer welcome'},
+ {id:'sunfield',name:'Sunflower Fields',x:1500,y:1980,icon:'☀',col:'#ffd95e',desc:'A sea of turning faces'},
+ {id:'pond',   name:'Misty Pond',   x:560,y:1520, icon:'◎', col:'#8fe3ff', desc:'Frogs sing at dawn'},
+ {id:'crater', name:'Starfall Crater',x:2850,y:980,icon:'✧', col:'#c9b8ff', desc:'Where a star once slept'},
+ {id:'camp',   name:'Pinewood Camp',x:420,y:2150, icon:'▲', col:'#a8e063', desc:'Campfires & tall tales'},
+ {id:'dock',   name:'Coral Dock',   x:3200,y:1450,icon:'⚓', col:'#ff8fab', desc:'Pink sails, salt air'},
+ {id:'terrace',name:'Rose Terrace', x:1250,y:420, icon:'❀', col:'#ffc7e3', desc:'Roses above the valley'},
+ {id:'steps',  name:'Beacon Steps', x:1750,y:2150,icon:'✦', col:'#ffe9a3',desc:'Climb toward the light'},
 ];
+const regions=['Verdant Heart','Sunspire Heights','Starfall East','Lantern Shore','Ember Crossing','Windmill South','Foxglove Wilds','Beacon Coast'];
 const lm=id=>landmarks.find(l=>l.id===id);
 
 /* ---------- quests: the golden route ---------- */
@@ -68,6 +78,14 @@ const quests=[
  {to:'observ', title:'Stars Over Embervale', text:'Deliver the chart to the Clockwork Observatory.', reward:60},
  {to:'harbor', title:'Lanterns at Dusk', text:'Light the harbor lanterns for the evening boats.', reward:60},
  {to:'windmill',title:'Wind for the Mill', text:'Bring the miller a sack of golden wheat.', reward:50},
+ {to:'grove',  title:'Foxes of Foxglove', text:'Visit the grove and greet the foxes.', reward:45},
+ {to:'pond',   title:'Frog Chorus', text:'Listen to the dawn chorus at Misty Pond.', reward:45},
+ {to:'camp',   title:'Tales at Pinewood', text:'Share a tale at the Pinewood Camp fire.', reward:50},
+ {to:'sunfield',title:'Sea of Sunflowers', text:'Cross the Sunflower Fields at golden hour.', reward:55},
+ {to:'steps',  title:'Beacon Steps', text:'Climb the Beacon Steps toward the light.', reward:60},
+ {to:'lighthouse',title:'Lantern Point', text:'Check the great lantern at Lantern Point.', reward:70},
+ {to:'dock',   title:'Pink Sails', text:'Wave the coral boats out from Coral Dock.', reward:70},
+ {to:'crater', title:'Where a Star Slept', text:'Find the star-stone in Starfall Crater.', reward:80},
  {to:'tower',  title:'Ring the Dawn Bell', text:'Climb Sunspire Tower and ring in a new day.', reward:100},
 ];
 let questIdx=0,questDone=false;
@@ -99,7 +117,7 @@ for(let i=0;i<90;i++){const x=rr(60,WORLD.w-60),y=rr(60,WORLD.h-60);if(!onRoad(x
 for(let i=0;i<520;i++){const x=rr(40,WORLD.w-40),y=rr(40,WORLD.h-40);if(!onRoad(x,y,4)&&!inRiver(x,y))flowers.push({x,y,col:pick(['#ff8fab','#ffd166','#c9b8ff','#ffffff','#ff9d6c','#8fe3ff']),seed:rnd()*9})}
 for(const r of roads)for(let i=0;i<r.pts.length-1;i++){const[a,b]=[r.pts[i],r.pts[i+1]],L=dist(a[0],a[1],b[0],b[1]);
  for(let d=90;d<L;d+=230){const t=d/L;lamps.push({x:lerp(a[0],b[0],t)+(i%2?46:-46),y:lerp(a[1],b[1],t)})}}
-const shards=[];for(let i=0;i<26;i++){let x,y,tries=0;do{x=rr(140,WORLD.w-140);y=rr(140,WORLD.h-140);tries++}while(inRiver(x,y)&&tries<20);
+const shards=[];for(let i=0;i<60;i++){let x,y,tries=0;do{x=rr(140,WORLD.w-140);y=rr(140,WORLD.h-140);tries++}while(inRiver(x,y)&&tries<20);
  shards.push({x,y,got:false,seed:rnd()*9})}
 const vehicles=[
  {x:1060,y:1245,a:0,v:0,col:'#e74c3c',name:'Scarlet Buggy'},
@@ -107,14 +125,23 @@ const vehicles=[
  {x:2520,y:1245,a:0,v:0,col:'#1a9e75',name:'Meadow Buggy'},
  {x:2920,y:470,a:2.4,v:0,col:'#f39c12',name:'Sun Buggy'},
  {x:1240,y:1960,a:-.6,v:0,col:'#8e44ad',name:'Violet Buggy'},
+ {x:3080,y:1380,a:1.2,v:0,col:'#ff8fab',name:'Coral Buggy'},
+ {x:560,y:2080,a:.4,v:0,col:'#16a0a0',name:'Pine Buggy'},
+ {x:1680,y:560,a:2.8,v:0,col:'#e67e22',name:'Amber Buggy'},
 ];
-const npcNames=['Mira','Tomas','Wren','Old Bram','Suki','Pell','Nadia','Fenn','Lila','Cas','Odette','Rurik'];
-const npcs=npcNames.map((n,i)=>{const spots=[[900,1050],[760,1180],[1040,1180],[1450,640],[2320,1640],[1180,2050],[3030,340],[2080,1100]];
+const npcNames=['Mira','Tomas','Wren','Old Bram','Suki','Pell','Nadia','Fenn','Lila','Cas','Odette','Rurik','Alba','Bodhi','Cleo','Dario','Elin','Falk','Greta','Hugo','Ines','Joris','Kira','Luan','Moss','Nia','Orin','Priya','Quill','Rhea','Sten','Tova','Ula','Vera','Wim','Yara'];
+const npcs=npcNames.map((n,i)=>{const spots=[[900,1050],[760,1180],[1040,1180],[1450,640],[2320,1640],[1180,2050],[3030,340],[2080,1100],[480,1850],[3150,2050],[1960,500],[1650,430],[1500,1980],[2850,1060],[3200,1450],[420,2150],[1250,500],[1750,2150]];
  const s=spots[i%spots.length];return{name:n,x:s[0]+rr(-140,140),y:s[1]+rr(-90,90),tx:0,ty:0,wait:rr(0,3),col:pick(['#e74c3c','#2471a3','#1a9e75','#f39c12','#8e44ad','#d35400','#16a0a0']),skin:pick(['#f2c79b','#c98a5e','#8a5a3b','#f7d7b5']),seed:rnd()*9,home:s}});
 npcs.forEach(n=>{n.tx=n.x;n.ty=n.y});
-const animals=[];for(let i=0;i<14;i++)animals.push({kind:i<5?'deer':i<9?'fox':i<12?'sheep':'rabbit',x:rr(300,3200),y:rr(300,2200),tx:0,ty:0,wait:rr(0,4),seed:rnd()*9});
+const animals=[];for(let i=0;i<36;i++)animals.push({kind:i<12?'deer':i<22?'fox':i<30?'sheep':'rabbit',x:rr(300,3200),y:rr(300,2200),tx:0,ty:0,wait:rr(0,4),seed:rnd()*9});
 animals.forEach(a=>{a.tx=a.x;a.ty=a.y});
 const birds=[];for(let i=0;i<16;i++)birds.push({x:rr(0,WORLD.w),y:rr(0,WORLD.h),vx:rr(18,42)*(rnd()<.5?-1:1),seed:rnd()*9});
+/* 30 bouncy slimes: hop toward wander points, stomp one for coins */
+const slimes=[];for(let i=0;i<30;i++){let x,y,t=0;do{x=rr(200,WORLD.w-200);y=rr(200,WORLD.h-200);t++}while((inRiver(x,y)||onRoad(x,y,30))&&t<24);
+ slimes.push({x,y,tx:x,ty:y,wait:rr(0,3),seed:rnd()*9,col:pick(['#7ef0c1','#8fe3ff','#ffc7e3','#c9b8ff','#a8e063']),squash:0,cool:0})}
+let slimesStomped=0;
+/* 10 campfires: stand close to heal and rest */
+const campfires=[[420,2150],[900,1420],[1450,820],[2080,1420],[2320,1560],[1180,1880],[3030,520],[480,1680],[2850,1140],[1750,1980]].map(q=>({x:q[0],y:q[1],seed:rnd()*9}));
 
 /* ---------- player & state ---------- */
 const P={x:820,y:1260,a:-.5,vx:0,vy:0,hp:100,stam:100,coins:35,shards:0,walk:0,face:1,driving:null};
@@ -1115,7 +1142,7 @@ function update(dt){
   /* collect Sunshards */
   for(const s of shards)if(!s.got&&dist(P.x,P.y,s.x,s.y)<46){s.got=true;P.shards++;P.coins+=8;
    burst(s.x,s.y-24,'#ffd95e',30);floater(s.x,s.y-64,'✦ +8 coins');sfx.pickup();
-   const mile={5:25,10:40,15:60,20:90,26:200}[P.shards];
+   const mile={5:25,10:40,15:60,20:90,30:140,40:200,50:280,60:500}[P.shards];
    if(mile){P.coins+=mile;banner(`✦ ${P.shards} Sunshards! Bonus +${mile} coins`);sfx.quest()}
    else say(`✦ Sunshard gathered!  ${P.shards} / ${shards.length}   (+8 coins)`)}
   /* quest arrival */
@@ -1131,6 +1158,13 @@ function update(dt){
  for(const n of npcs){n.wait-=dt;
   if(n.wait<0){n.tx=n.home[0]+rr(-230,230);n.ty=n.home[1]+rr(-150,150);n.wait=rr(2.5,6)}
   const d=dist(n.x,n.y,n.tx,n.ty);if(d>8&&!inRiver(n.tx,n.ty)){n.x+=(n.tx-n.x)/d*46*dt;n.y+=(n.ty-n.y)/d*46*dt;n.seed+=dt*7}}
+ for(const sl of slimes){sl.wait-=dt;sl.cool-=dt;sl.squash=Math.max(0,sl.squash-dt*3);
+  if(sl.wait<0){sl.tx=clamp(sl.x+rr(-300,300),140,WORLD.w-140);sl.ty=clamp(sl.y+rr(-220,220),180,WORLD.h-140);sl.wait=rr(2,5)}
+  const d=dist(sl.x,sl.y,sl.tx,sl.ty);if(d>10&&!inRiver(sl.tx,sl.ty)){const hop=Math.abs(Math.sin(elapsed*6+sl.seed*7));sl.x+=(sl.tx-sl.x)/d*58*hop*dt;sl.y+=(sl.ty-sl.y)/d*58*hop*dt}
+  if(started&&!shot&&sl.cool<=0&&dist(P.x,P.y,sl.x,sl.y)<52){sl.cool=2.2;sl.squash=1;slimesStomped++;P.coins+=6;
+   burst(sl.x,sl.y-18,sl.col,20);floater(sl.x,sl.y-64,'Stomp! +6 coins','#7ef0c1');sfx.coin();
+   sl.tx=clamp(sl.x+rr(-420,420),140,WORLD.w-140);sl.ty=clamp(sl.y+rr(-300,300),180,WORLD.h-140)}}
+ if(started&&!shot)for(const cf of campfires)if(dist(P.x,P.y,cf.x,cf.y)<95){P.hp=Math.min(100,P.hp+dt*14);P.stam=Math.min(100,P.stam+dt*22)}
  for(const a of animals){a.wait-=dt;
   if(a.wait<0){a.tx=clamp(a.x+rr(-340,340),120,WORLD.w-120);a.ty=clamp(a.y+rr(-260,260),160,WORLD.h-120);a.wait=rr(3,7)}
   const d=dist(a.x,a.y,a.tx,a.ty);if(d>10&&!inRiver(a.tx,a.ty)){a.x+=(a.tx-a.x)/d*38*dt;a.y+=(a.ty-a.y)/d*38*dt}}
@@ -1492,6 +1526,7 @@ function drawTitle(){
  ctx.fillStyle='#fff6e0';ctx.fillText('EMBERVALE',62,174);
  ctx.fillStyle='#ffe9a3';ctx.font='italic bold 35px Georgia';
  ctx.fillText('— The Sunshard Atlas —',66,228);
+ ctx.font='bold 21px Georgia';ctx.fillStyle='#ffe9a3';ctx.fillText('18 landmarks · 16 quests · 60 Sunshards · 36 townsfolk · 30 slimes · 10 campfires · 8 buggies',66,262);
  ctx.shadowBlur=0;
  /* hero in the foreground, looking over the valley */
  ctx.save();ctx.translate(168,VH-6);ctx.scale(2.5,2.5);
@@ -1648,6 +1683,22 @@ function draw(){
    drawPerson(n.x,n.y,n.col,n.skin,n.seed,n.tx>=n.x?1:-1,dist(cam.x,cam.y,n.x,n.y)<430?n.name:'',false,elapsed);
    if(Math.sin(elapsed*.6+n.seed*7)>.86)label(n.x+38,n.y-104,'♪','#ffe9a3',16)}});
  for(const a of animals)if(vis(a.x,a.y,120))ents.push({y:a.y,f:()=>drawAnimal(a,elapsed)});
+ for(const cf of campfires)if(vis(cf.x,cf.y,160))ents.push({y:cf.y+6,f:()=>{const fl=Math.sin(elapsed*9+cf.seed*9)*4;
+   shadow(cf.x,cf.y+8,42,12,.3);ctx.fillStyle='#6b4a2a';
+   for(let i=0;i<5;i++){ctx.save();ctx.translate(cf.x,cf.y+6);ctx.rotate(i/5*TAU);ctx.fillRect(-4,-34,8,34);ctx.restore()}
+   ctx.fillStyle='rgba(255,150,50,.35)';ctx.beginPath();ctx.arc(cf.x,cf.y-16,44+fl,0,TAU);ctx.fill();
+   ctx.fillStyle='#ff8c2e';ctx.beginPath();ctx.moveTo(cf.x-17,cf.y+4);ctx.quadraticCurveTo(cf.x-8,cf.y-34-fl,cf.x,cf.y-52-fl*2);
+   ctx.quadraticCurveTo(cf.x+10,cf.y-32+fl,cf.x+17,cf.y+4);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#ffd95e';ctx.beginPath();ctx.moveTo(cf.x-9,cf.y+4);ctx.quadraticCurveTo(cf.x,cf.y-30-fl,cf.x+9,cf.y+4);ctx.closePath();ctx.fill();
+   label(cf.x,cf.y-72,'Campfire · rest & heal','#ffb347',13,6)}});
+ for(const sl of slimes)if(vis(sl.x,sl.y,120))ents.push({y:sl.y,f:()=>{const hop=Math.abs(Math.sin(elapsed*6+sl.seed*7));
+   const sq=1-sl.squash*.45,w=34*(2-sq)*.72,h=30*sq*(0.82+hop*.3);
+   shadow(sl.x,sl.y+6,30,9,.28);ctx.fillStyle=sl.col;ctx.globalAlpha=.92;
+   ctx.beginPath();ctx.ellipse(sl.x,sl.y-h/2,w,h/2+8,0,Math.PI,0);ctx.quadraticCurveTo(sl.x+w,sl.y+4,sl.x,sl.y+6);
+   ctx.quadraticCurveTo(sl.x-w,sl.y+4,sl.x-w,sl.y-h/2);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+   ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(sl.x-w*.38,sl.y-h*.72,w*.3,h*.2,-.5,0,TAU);ctx.fill();
+   ctx.fillStyle='#17301f';ctx.beginPath();ctx.arc(sl.x-9,sl.y-h*.48,3.4,0,TAU);ctx.arc(sl.x+9,sl.y-h*.48,3.4,0,TAU);ctx.fill();
+   ctx.strokeStyle='#17301f';ctx.lineWidth=2.4;ctx.beginPath();ctx.arc(sl.x,sl.y-h*.34,7,.15*Math.PI,.85*Math.PI);ctx.stroke()}});
  for(const s of shards)if(!s.got&&vis(s.x,s.y,120))ents.push({y:s.y+8,f:()=>{
    const bob=Math.sin(elapsed*2.6+s.seed)*7;
    ctx.fillStyle='rgba(255,217,94,.32)';ctx.beginPath();ctx.arc(s.x,s.y-26+bob,30,0,TAU);ctx.fill();
@@ -1794,9 +1845,16 @@ function setupShot(n){
  else if(n===7){questIdx=7;P.x=760;P.y=470;P.shards=21;P.coins=420;dayT=.06;weather='petals';elapsed=22;placeNpc('Old Bram',884,452)}
  else if(n===8){questIdx=3;P.x=560;P.y=1980;P.shards=7;P.coins=130;dayT=.5;weather='petals';elapsed=30}
  else if(n===9){questIdx=4;P.x=2920;P.y=470;P.shards=9;P.coins=160;dayT=.56;weather='clear';elapsed=34;placeNpc('Nadia',2968,430)}
+ else if(n===10){questIdx=2;P.x=872;P.y=1268;P.walk=3.1;P.face=1;P.shards=24;P.coins=486;dayT=.3;weather='petals';elapsed=30;ZOOM=1.38;
+  visited.add('market');visited.add('library');discoveries=2;
+  placeNpc('Mira',972,1092);placeNpc('Tomas',742,1246);placeNpc('Wren',1064,1240);placeNpc('Alba',812,1030);placeNpc('Kira',1010,1330);placeNpc('Hugo',700,1080);
+  const deer=animals[0];deer.x=1218;deer.y=1338;deer.tx=deer.x;deer.ty=deer.y;
+  [[980,1210],[790,1340],[1080,1130],[660,1210],[930,1380]].forEach((q,i)=>{slimes[i].x=q[0];slimes[i].y=q[1];slimes[i].tx=q[0];slimes[i].ty=q[1]});
+  campfires[1].x=900;campfires[1].y=1420;
+  vehicles[0].x=1130;vehicles[0].y=1245;vehicles[0].a=0}
  cam.x=P.x;cam.y=P.y;
  if(n===1){cam.x=900;cam.y=1120;ZOOM=1.45}if(n===5){cam.x=640;cam.y=255}if(n===2){cam.x=2130;cam.y=1152}if(n===4){cam.x=2464;cam.y=1838}
- if(n===6){cam.x=1960;cam.y=500}if(n===7){cam.x=790;cam.y=330}if(n===8){cam.x=520;cam.y=1820}if(n===9){cam.x=3000;cam.y=360}
+ if(n===10){cam.x=900;cam.y=1180}if(n===6){cam.x=1960;cam.y=500}if(n===7){cam.x=790;cam.y=330}if(n===8){cam.x=520;cam.y=1820}if(n===9){cam.x=3000;cam.y=360}
 }
 if(shot)setupShot(parseInt(shot,10)||1);
 let last=performance.now();

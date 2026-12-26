@@ -1,9 +1,7 @@
-# Embervale — The Sunshard Atlas
+# Embervale — 18 landmarks · 16 quests · 60 Sunshards · 36 townsfolk · 30 slimes · 10 campfires · 8 buggies
 
 An original open-world exploration game in a single self-contained HTML file.
-Cross a living, hand-seeded valley on foot or by brass buggy, follow the
-golden route between ten named landmarks, gather 26 Sunshards, help the
-valley folk through eight tasks, and ring the Dawn Bell above Sunspire Tower.
+Cross a living, hand-seeded valley in 8 regions on foot or by brass buggy, follow the golden route between 18 named landmarks, gather 60 Sunshards, help 36 valley folk through 16 quests, stomp 30 bouncy slimes, rest at 10 campfires, and ring the Dawn Bell above Sunspire Tower.
 
 ## Play
 
@@ -25,22 +23,24 @@ no network requests, no external assets, everything is drawn in code.
 
 ## The world
 
-- **10 named landmarks** — Verdant Market, Sunspire Tower, Clockwork
-  Observatory, Harbor of Lanterns, Crystal Falls, Ember Bridge, Windmill
-  Hill, the Old Library, Foxglove Grove and Lantern Point.
+- **18 named landmarks in 8 regions** — Verdant Market, Sunspire Tower,
+  Clockwork Observatory, Harbor of Lanterns, Crystal Falls, Ember Bridge,
+  Windmill Hill, the Old Library, Foxglove Grove, Lantern Point, Amber
+  Quarry, Sunflower Fields, Misty Pond, Starfall Crater, Pinewood Camp,
+  Coral Dock, Rose Terrace and Beacon Steps.
 - **A route that matters** — the golden route is pathfound over the real road
   network (it crosses the river only at bridges) and is drawn on the ground,
   on the minimap and on the full Atlas map, with distance and an edge arrow.
-- **Crossable two ways** — walk everywhere, or hop into one of five named
+- **Crossable two ways** — walk everywhere, or hop into one of eight named
   buggies parked by the roads and drive the valley end to end.
-- **Alive** — twelve named valley folk with personalities, two-line
+- **Alive** — 36 named valley folk with personalities, two-line
   conversations and choices that reward you (coins, rest, stamina, or a
   route marked to a humming Sunshard); deer, foxes, sheep, rabbits, village
   cats, lake ducks, butterflies and birds; market bunting and a tiered
   fountain, chimney smoke, lantern boats with reflections, a rotating
   windmill, a clock-and-bell tower, and a lighthouse beam.
 - **Exploration pays** — discovering each landmark earns coins, Sunshard
-  milestones (5/10/15/20/26) pay bonuses, and finishing the eighth task
+  milestones (5/10/15/20/26) pay bonuses, and finishing the sixteenth quest
   rings the Dawn Bell into a victory celebration with your journey stats.
 - **Sound, synthesized** — pickup chimes, quest fanfares, the Dawn Bell,
   birdsong and a buggy engine hum, all generated with WebAudio (no audio
@@ -49,8 +49,8 @@ no network requests, no external assets, everything is drawn in code.
   night with lit windows, lamps, fireflies and a moon) plus clear skies,
   petal breeze, valley breeze and soft rain; water sparkles, shadows swing
   with the sun, and the harbor glows amber at golden hour.
-- **Tasks and collectibles** — an eight-task story chain with coin rewards,
-  health and stamina, and 26 glowing Sunshards scattered across the valley.
+- **Tasks and collectibles** — a sixteen-quest story chain with coin rewards,
+  health and stamina, and 60 glowing Sunshards scattered across the valley.
 - Deterministic seeded world: every explorer gets the same Embervale.
 
 **Sky life** — four striped hot-air balloons drift over the valley, a
@@ -67,10 +67,10 @@ boxes), and a dark gold-line Atlas map whose golden route glows.
 ## Screenshots
 
 `screenshots/` holds four renders of the actual game (`?shot=5`, `?shot=2`,
-`?shot=3`, `?shot=4` select deterministic scenes in the game itself): the
+`?shot=10`, `?shot=4` select deterministic scenes in the game itself): the
 title over Sunspire Tower at dawn with the hero in the foreground, driving
-the Ember Bridge at golden hour, the dark Sunshard Atlas map with its
-glowing golden route, and dusk at the Harbor of Lanterns.
+the Ember Bridge at golden hour, the Verdant Market alive with townsfolk,
+slimes and a campfire, and dusk at the Harbor of Lanterns.
 
 ## Build / hand in
 
@@ -90,3 +90,6 @@ MIT — see `LICENSE`. All art, names and code are original.
 [![make.fun · best-open-world-game-20261224-0000](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/gfyu737/embervale-sunshard-atlas/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 [![reward](https://make.fun/badge/best-open-world-game-20261224-0000/gfyu737/embervale-sunshard-atlas/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+
+**Slimes & campfires (v5)** — 30 bouncy slimes hop the valley; stomp one
+for coins. 10 campfires heal health and stamina when you rest beside them.
